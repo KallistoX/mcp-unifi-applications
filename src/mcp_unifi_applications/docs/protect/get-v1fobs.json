@@ -164,6 +164,54 @@
               "description": "Keypress beep volume, 0-100%.",
               "discriminator": null,
               "children": []
+            },
+            {
+              "name": "armIndicatorEnabled",
+              "required": true,
+              "type": "boolean",
+              "description": "Whether the Arm key blinks while its arm profile is armed.",
+              "discriminator": null,
+              "children": []
+            },
+            {
+              "name": "armIndicatorInterval",
+              "required": true,
+              "type": "integer",
+              "description": "Seconds between blinks of the Arm key, 1-60.",
+              "discriminator": null,
+              "children": []
+            },
+            {
+              "name": "armIndicatorBrightness",
+              "required": true,
+              "type": "integer",
+              "description": "Brightness of the Arm key blink, 1-100%.",
+              "discriminator": null,
+              "children": []
+            },
+            {
+              "name": "nightIndicatorEnabled",
+              "required": true,
+              "type": "boolean",
+              "description": "Whether the Night key blinks while its arm profile is armed.",
+              "discriminator": null,
+              "children": []
+            },
+            {
+              "name": "nightIndicatorInterval",
+              "required": true,
+              "type": "integer",
+              "description": "Seconds between blinks of the Night key, 1-60.",
+              "discriminator": null,
+              "children": []
+            },
+            {
+              "name": "nightIndicatorBrightness",
+              "required": true,
+              "type": "integer",
+              "description": "Brightness of the Night key blink, 1-100%.",
+              "discriminator": null,
+              "children": []
             }
           ]
         },
@@ -254,5 +302,5 @@
     }
   },
   "responseSample": null,
-  "sourceUrl": "https://developer.ui.com/protect/v7.4.102/get-v1fobs"
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.112/get-v1fobs"
 }
