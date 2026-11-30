@@ -650,6 +650,22 @@
           "children": []
         },
         {
+          "name": "arms_without_pin",
+          "required": false,
+          "type": "boolean",
+          "description": null,
+          "discriminator": null,
+          "children": []
+        },
+        {
+          "name": "skips_pin_lockout",
+          "required": false,
+          "type": "boolean",
+          "description": null,
+          "discriminator": null,
+          "children": []
+        },
+        {
           "name": "activation_delay",
           "required": false,
           "type": "number",
@@ -685,5 +701,5 @@
     }
   },
   "responseSample": null,
-  "sourceUrl": "https://developer.ui.com/protect/v7.4.102/get-v1externalarm-profiles"
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.112/get-v1externalarm-profiles"
 }
