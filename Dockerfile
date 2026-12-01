@@ -1,7 +1,7 @@
 # The Playwright scraper. (Dockerfile.mcp builds the MCP server itself.)
 # Keep this tag equal to the playwright version in package.json: the image ships
 # the browsers for exactly that release.
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 WORKDIR /app
 COPY package.json package-lock.json ./
