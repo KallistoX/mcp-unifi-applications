@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       apps: ${{ steps.compare.outputs.apps }}
+      problems: ${{ steps.compare.outputs.problems }}
     steps:
       - uses: actions/checkout@v7
 
@@ -48,10 +49,19 @@ jobs:
         run: |
           set -euo pipefail
           ALL_APPS="network protect site-manager innerspace mobility carrier-fabric"
+          # Apps whose docs upstream removed. Their last scrape stays in the
+          # package (people may still run the product), a 404 for them is
+          # expected and keeps the run green. If one comes back, the run turns
+          # red so it gets taken off this list.
+          # carrier-fabric: developer.ui.com/carrier-fabric 404 and gone from
+          # sitemap.xml since 2026-12-07, no announcement found; last scrape
+          # v1.0.0 from 2026-09-10.
+          RETIRED_APPS="carrier-fabric"
           FORCE="${{ github.event.inputs.force_apps }}"
           if [ "$FORCE" = "all" ]; then
-            printf 'apps=%s\n' "$(printf '%s\n' $ALL_APPS | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
-            echo "Forced re-scrape of every app."
+            active=$(for app in $ALL_APPS; do case " $RETIRED_APPS " in *" $app "*) ;; *) echo "$app" ;; esac; done)
+            printf 'apps=%s\n' "$(printf '%s\n' $active | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+            echo "Forced re-scrape of every app not in RETIRED_APPS."
             exit 0
           fi
           if [ -n "$FORCE" ]; then
@@ -66,26 +76,54 @@ jobs:
             echo "Forced re-scrape of: $forced"
             exit 0
           fi
+          # A problem with one app must not hold back the others (2026-12-07:
+          # carrier-fabric went 404 upstream and the network and protect updates
+          # waited behind it). Each problem is collected here, the other apps are
+          # scraped as usual, and the `upstream-problems` job turns the run red
+          # at the end, naming the app.
           outdated=()
+          problems=()
           for app in $ALL_APPS; do
-            html=$(curl -fsSL --max-time 30 "https://developer.ui.com/${app}")
-            latest=$(echo "$html" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | sort -uV | tail -1 || true)
-            if [ -z "$latest" ]; then
-              echo "::error::No version strings found in https://developer.ui.com/${app} - site layout may have changed"
-              exit 1
-            fi
+            retired=0
+            case " $RETIRED_APPS " in *" $app "*) retired=1 ;; esac
             current="v$(python3 -c "import json; print(json.load(open('src/mcp_unifi_applications/docs/${app}/_meta.json'))['version'])" 2>/dev/null || echo 0.0.0)"
+            url="https://developer.ui.com/${app}"
+            code=$(curl -sSL --max-time 30 -o page.html -w '%{http_code}' "$url") || true
+            code="${code:-000}"
+            if [ "$retired" = 1 ] && [ "$code" = 404 ]; then
+              echo "${app}: retired upstream (404), keeping the last scrape ${current}"
+              continue
+            fi
+            if [ "$code" != 200 ]; then
+              echo "::error::${url} answered HTTP ${code}; ${app} docs left at ${current}. If upstream removed it for good, add ${app} to RETIRED_APPS."
+              problems+=("${app}: HTTP ${code}")
+              continue
+            fi
+            if [ "$retired" = 1 ]; then
+              echo "::error::${app} is listed in RETIRED_APPS but ${url} is back (HTTP 200). Checking it as usual; remove it from RETIRED_APPS."
+              problems+=("${app}: back upstream, still in RETIRED_APPS")
+            fi
+            latest=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' page.html | sort -uV | tail -1 || true)
+            if [ -z "$latest" ]; then
+              echo "::error::No version strings found in ${url} - site layout may have changed"
+              problems+=("${app}: no version string")
+              continue
+            fi
             echo "${app}: scraped=${current} upstream=${latest}"
             if [ "$latest" != "$current" ]; then
               outdated+=("$app")
             fi
           done
+          rm -f page.html
           if [ "${#outdated[@]}" -eq 0 ]; then
             apps="[]"
           else
             apps=$(printf '%s\n' "${outdated[@]}" | jq -R . | jq -cs .)
           fi
           echo "apps=${apps}" >> "$GITHUB_OUTPUT"
+          if [ "${#problems[@]}" -gt 0 ]; then
+            printf 'problems=%s\n' "$(IFS=';'; echo "${problems[*]}")" >> "$GITHUB_OUTPUT"
+          fi
 
   scrape:
     needs: check
@@ -205,3 +243,17 @@ jobs:
       contents: write
       actions: write
     uses: ./.github/workflows/release.yml
+
+  # Runs after the scrapes, so an app that could not be checked turns the run
+  # red without holding back the apps that could.
+  upstream-problems:
+    needs: [check, scrape]
+    if: ${{ !cancelled() && needs.check.outputs.problems != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail on apps that could not be checked
+        env:
+          PROBLEMS: ${{ needs.check.outputs.problems }}
+        run: |
+          echo "::error::Upstream check failed for: ${PROBLEMS}. These docs were left as they are; the other apps were checked and updated as usual."
+          exit 1
