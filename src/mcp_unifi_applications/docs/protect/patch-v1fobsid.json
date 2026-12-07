@@ -320,5 +320,5 @@
     }
   },
   "responseSample": "{\n  \"id\": \"string\",\n  \"modelKey\": \"string\",\n  \"state\": \"CONNECTED\",\n  \"name\": \"string\",\n  \"type\": null,\n  \"guid\": null,\n  \"mac\": \"string\",\n  \"awayState\": \"ONLINE\",\n  \"buttonLabels\": \"securityActions\",\n  \"featureFlags\": {\n    \"buttons\": [\n      \"function\"\n    ],\n    \"hasKeypad\": true\n  },\n  \"armControlSettings\": {\n    \"enabled\": true,\n    \"armProfileId\": null,\n    \"nightProfileId\": null\n  },\n  \"keypadSettings\": {\n    \"beepEnabled\": true,\n    \"beepVolume\": 0,\n    \"armIndicatorEnabled\": true,\n    \"armIndicatorInterval\": 0,\n    \"armIndicatorBrightness\": 0,\n    \"nightIndicatorEnabled\": true,\n    \"nightIndicatorInterval\": 0,\n    \"nightIndicatorBrightness\": 0\n  },\n  \"wirelessConnectionState\": {\n    \"signalState\": {\n      \"signalQuality\": null,\n      \"signalStrength\": null\n    },\n    \"batteryStatus\": {\n      \"percentage\": null,\n      \"isLow\": true\n    },\n    \"bridge\": \"string\"\n  }\n}",
-  "sourceUrl": "https://developer.ui.com/protect/v7.4.112/patch-v1fobsid"
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.114/patch-v1fobsid"
 }
