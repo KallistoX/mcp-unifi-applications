@@ -218,6 +218,14 @@
                           "children": []
                         }
                       ]
+                    },
+                    {
+                      "name": "voucherId",
+                      "required": false,
+                      "type": "string",
+                      "description": "(Optional) ID of the Hotspot voucher the guest signed in with",
+                      "discriminator": null,
+                      "children": []
                     }
                   ]
                 },
@@ -316,6 +324,14 @@
                           "children": []
                         }
                       ]
+                    },
+                    {
+                      "name": "voucherId",
+                      "required": false,
+                      "type": "string",
+                      "description": "(Optional) ID of the Hotspot voucher the guest signed in with",
+                      "discriminator": null,
+                      "children": []
                     }
                   ]
                 }
@@ -420,6 +436,14 @@
                           "children": []
                         }
                       ]
+                    },
+                    {
+                      "name": "voucherId",
+                      "required": false,
+                      "type": "string",
+                      "description": "(Optional) ID of the Hotspot voucher the guest signed in with",
+                      "discriminator": null,
+                      "children": []
                     }
                   ]
                 }
@@ -523,6 +547,14 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "name": "voucherId",
+              "required": false,
+              "type": "string",
+              "description": "(Optional) ID of the Hotspot voucher the guest signed in with",
+              "discriminator": null,
+              "children": []
             }
           ]
         },
@@ -621,6 +653,14 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "name": "voucherId",
+              "required": false,
+              "type": "string",
+              "description": "(Optional) ID of the Hotspot voucher the guest signed in with",
+              "discriminator": null,
+              "children": []
             }
           ]
         }
@@ -644,5 +684,5 @@
     }
   },
   "responseSample": "{\n  \"action\": \"string\"\n}",
-  "sourceUrl": "https://developer.ui.com/network/v11.0.97/executeconnectedclientaction"
+  "sourceUrl": "https://developer.ui.com/network/v11.1.61/executeconnectedclientaction"
 }

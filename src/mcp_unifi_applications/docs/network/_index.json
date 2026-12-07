@@ -160,6 +160,36 @@
     "file": "updatewifibroadcast.json"
   },
   {
+    "slug": "unauthorizeguests",
+    "title": "End Hotspot Guest Access by Filter",
+    "file": "unauthorizeguests.json"
+  },
+  {
+    "slug": "getguests",
+    "title": "List Hotspot Guests",
+    "file": "getguests.json"
+  },
+  {
+    "slug": "unauthorizeguest",
+    "title": "End Hotspot Guest Access",
+    "file": "unauthorizeguest.json"
+  },
+  {
+    "slug": "getguest",
+    "title": "Get Hotspot Guest Details",
+    "file": "getguest.json"
+  },
+  {
+    "slug": "revokepersonalwifipassword",
+    "title": "Revoke Personal WiFi Password",
+    "file": "revokepersonalwifipassword.json"
+  },
+  {
+    "slug": "issuepersonalwifipassword",
+    "title": "Issue Personal WiFi Password",
+    "file": "issuepersonalwifipassword.json"
+  },
+  {
     "slug": "deletevouchers",
     "title": "Delete Vouchers",
     "file": "deletevouchers.json"
