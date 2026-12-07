@@ -82,8 +82,8 @@ What ships in the current release:
 <!-- docs-versions:start -->
 | Application | API version | Scraped | Pages |
 |---|---|---|---|
-| Network | v11.0.97 | 2026-11-02 | 82 |
-| Protect | v7.4.112 | 2026-11-30 | 90 |
+| Network | v11.1.61 | 2026-12-07 | 88 |
+| Protect | v7.4.114 | 2026-12-07 | 90 |
 | Site Manager | v1.0.0 | 2026-09-10 | 12 |
 | InnerSpace | v1.3.23 | 2026-09-10 | 12 |
 | Mobility | v1.0.0 | 2026-09-10 | 9 |

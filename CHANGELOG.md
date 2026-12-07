@@ -7,8 +7,12 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-07
+
 ### Changed
 
+- Network API documentation updated from v11.0.97 to v11.1.61.
+- Protect API documentation updated from v7.4.112 to v7.4.114.
 - Carrier Fabric is no longer published upstream: since 2026-12-07,
   developer.ui.com/carrier-fabric answers 404. Its last docs (v1.0.0, scraped
   2026-09-10) stay in the package and are no longer updated; the README notes this.
@@ -270,7 +274,8 @@ answering a different question than the one asked.
 - Initial release: Network, Protect and Site Manager documentation served over stdio
   through ten MCP tools, with a Playwright scraper and a weekly refresh workflow.
 
-[Unreleased]: https://github.com/KallistoX/mcp-unifi-applications/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/KallistoX/mcp-unifi-applications/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.4
 [0.5.3]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.3
 [0.5.2]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.2
 [0.5.1]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.1
