@@ -7,6 +7,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Carrier Fabric is no longer published upstream: since 2026-12-07,
+  developer.ui.com/carrier-fabric answers 404. Its last docs (v1.0.0, scraped
+  2026-09-10) stay in the package and are no longer updated; the README notes this.
+- An application that upstream takes down no longer holds back the weekly update of
+  the others.
+
 ## [0.5.3] - 2026-11-30
 
 ### Changed

@@ -12,7 +12,9 @@
 An MCP server that makes the official [UniFi API documentation](https://developer.ui.com)
 queryable by AI agents: endpoint search, schema drill-down, and code examples in five
 languages. It covers every application Ubiquiti publishes API docs for: **Network,
-Protect, Site Manager, InnerSpace, Mobility and Carrier Fabric**.
+Protect, Site Manager, InnerSpace and Mobility**, plus the last published docs of
+**Carrier Fabric**, which Ubiquiti has since taken down (see the note below the
+version table).
 
 It is **read-only and credential-free**. It serves documentation and never talks to
 your controller.
@@ -87,6 +89,13 @@ What ships in the current release:
 | Mobility | v1.0.0 | 2026-09-10 | 9 |
 | Carrier Fabric | v1.0.0 | 2026-09-10 | 14 |
 <!-- docs-versions:end -->
+
+**Carrier Fabric is no longer published upstream.** Since 2026-12-07,
+`developer.ui.com/carrier-fabric` answers 404 and is gone from the site's sitemap.
+We found no announcement explaining why. The docs above are the last ones Ubiquiti
+published, and they stay in the package for anyone still running Carrier Fabric.
+They will not be updated unless Ubiquiti publishes them again; if that happens, the
+weekly check notices and Carrier Fabric goes back to automatic updates.
 
 A workflow checks developer.ui.com every Monday and releases new API versions on its own.
 

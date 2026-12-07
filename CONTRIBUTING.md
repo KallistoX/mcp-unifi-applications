@@ -87,7 +87,7 @@ image in the `Dockerfile`, which ships the matching browsers.
 | Site Manager | `developer.ui.com/site-manager` | Remote only | No local/remote switch |
 | InnerSpace | `developer.ui.com/innerspace` | Both | Early Access; version label reads `v1.3.23 (EA)` |
 | Mobility | `developer.ui.com/mobility` | Remote only | Sidebar links out to `mobility.ui.com` |
-| Carrier Fabric | `developer.ui.com/carrier-fabric` | Remote only | Subscriber API |
+| Carrier Fabric | `developer.ui.com/carrier-fabric` | Remote only | Subscriber API. Taken down upstream on 2026-12-07 (404); the last scrape stays in the package, see `RETIRED_APPS` below |
 
 All applications share the same docs SPA structure with version dropdowns, endpoint pages, and guide pages, so adding one is a single entry in the `APPS` object in `scrape.mjs` — the server discovers new app directories on its own.
 
@@ -160,6 +160,17 @@ If Ubiquiti adds a new developer docs application at `developer.ui.com/<app-name
 2. Run the scraper: `node scrape.mjs --app <app-name>`
 3. Add it to the version-check loop in `.github/workflows/update-docs.yml`
 4. The MCP server auto-discovers new app subdirectories under `src/mcp_unifi_applications/docs/` — no server changes needed
+
+## When Ubiquiti Takes an Application Down
+
+If `developer.ui.com/<app-name>` starts answering an HTTP error, the weekly
+`update-docs` run turns red in its `upstream-problems` job and names the app. The
+other apps are still checked and updated in the same run. If the app is gone for
+good, keep its last scrape in the package, because people may still run the
+product, and add it to `RETIRED_APPS` in `.github/workflows/update-docs.yml` with
+a dated comment. A 404 for a retired app keeps the run green. If the app comes back
+upstream, the run turns red again until it is taken off the list. Also add a note
+below the README version table, as for Carrier Fabric.
 
 ## Project Structure
 
