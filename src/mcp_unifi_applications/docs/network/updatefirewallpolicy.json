@@ -547,7 +547,7 @@
                                   "name": "domains",
                                   "required": false,
                                   "type": "Array of string",
-                                  "description": "List of domains to match.",
+                                  "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                                   "discriminator": null,
                                   "children": []
                                 }
@@ -560,7 +560,7 @@
                           "name": "domains",
                           "required": false,
                           "type": "Array of string",
-                          "description": "List of domains to match.",
+                          "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                           "discriminator": null,
                           "children": []
                         }
@@ -1376,7 +1376,7 @@
                           "name": "matchOpposite",
                           "required": true,
                           "type": "boolean",
-                          "description": "Match on all Networks except the selected.",
+                          "description": "Match on all Networks except the selected. Not supported for the External destination zone.",
                           "discriminator": null,
                           "children": []
                         },
@@ -1384,7 +1384,7 @@
                           "name": "networkIds",
                           "required": true,
                           "type": "Array of string",
-                          "description": "Array of Network IDs to match.",
+                          "description": "Array of Network IDs to match. For the External destination zone, use the WAN and VPN client network IDs listed in that zone's `networkIds`.",
                           "discriminator": null,
                           "children": []
                         }
@@ -3819,8 +3819,240 @@
               "description": null,
               "discriminator": [
                 {
-                  "value": "IPV6_IID",
+                  "value": "DOMAIN",
                   "selected": true,
+                  "schema": [
+                    {
+                      "name": "domainFilter",
+                      "required": false,
+                      "type": "object (Firewall policy domain filter)",
+                      "description": "Match destination traffic by domains.",
+                      "discriminator": null,
+                      "children": [
+                        {
+                          "name": "type",
+                          "required": true,
+                          "type": "string",
+                          "description": null,
+                          "discriminator": [
+                            {
+                              "value": "DOMAINS",
+                              "selected": true,
+                              "schema": [
+                                {
+                                  "name": "domains",
+                                  "required": false,
+                                  "type": "Array of string",
+                                  "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                                  "discriminator": null,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ],
+                          "children": []
+                        },
+                        {
+                          "name": "domains",
+                          "required": false,
+                          "type": "Array of string",
+                          "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                          "discriminator": null,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "portFilter",
+                      "required": false,
+                      "type": "object",
+                      "description": "Match destination traffic additionally by ports. If null, match all ports.",
+                      "discriminator": null,
+                      "children": [
+                        {
+                          "name": "matchOpposite",
+                          "required": true,
+                          "type": "boolean",
+                          "description": "Match on all ports except the specified ones.",
+                          "discriminator": null,
+                          "children": []
+                        },
+                        {
+                          "name": "type",
+                          "required": true,
+                          "type": "string",
+                          "description": null,
+                          "discriminator": [
+                            {
+                              "value": "PORTS",
+                              "selected": true,
+                              "schema": [
+                                {
+                                  "name": "matchOpposite",
+                                  "required": true,
+                                  "type": "boolean",
+                                  "description": "Match on all ports except the specified ones.",
+                                  "discriminator": null,
+                                  "children": []
+                                },
+                                {
+                                  "name": "items",
+                                  "required": false,
+                                  "type": "Array of object (Port matching)",
+                                  "description": "List of ports or port ranges to match.",
+                                  "discriminator": null,
+                                  "children": [
+                                    {
+                                      "name": "type",
+                                      "required": true,
+                                      "type": "string",
+                                      "description": null,
+                                      "discriminator": [
+                                        {
+                                          "value": "PORT_NUMBER",
+                                          "selected": true,
+                                          "schema": [
+                                            {
+                                              "name": "value",
+                                              "required": false,
+                                              "type": "integer",
+                                              "description": "Port number",
+                                              "discriminator": null,
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "value": "PORT_NUMBER_RANGE",
+                                          "selected": false,
+                                          "schema": [
+                                            {
+                                              "name": "start",
+                                              "required": false,
+                                              "type": "integer",
+                                              "description": "Start port number",
+                                              "discriminator": null,
+                                              "children": []
+                                            },
+                                            {
+                                              "name": "stop",
+                                              "required": false,
+                                              "type": "integer",
+                                              "description": "Stop port number",
+                                              "discriminator": null,
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "children": []
+                                    },
+                                    {
+                                      "name": "value",
+                                      "required": false,
+                                      "type": "integer",
+                                      "description": "Port number",
+                                      "discriminator": null,
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "value": "TRAFFIC_MATCHING_LIST",
+                              "selected": false,
+                              "schema": [
+                                {
+                                  "name": "matchOpposite",
+                                  "required": true,
+                                  "type": "boolean",
+                                  "description": "Match on all ports except the specified ones.",
+                                  "discriminator": null,
+                                  "children": []
+                                },
+                                {
+                                  "name": "trafficMatchingListId",
+                                  "required": false,
+                                  "type": "string",
+                                  "description": "ID of Traffic Matching List containing ports to match.",
+                                  "discriminator": null,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ],
+                          "children": []
+                        },
+                        {
+                          "name": "items",
+                          "required": false,
+                          "type": "Array of object (Port matching)",
+                          "description": "List of ports or port ranges to match.",
+                          "discriminator": null,
+                          "children": [
+                            {
+                              "name": "type",
+                              "required": true,
+                              "type": "string",
+                              "description": null,
+                              "discriminator": [
+                                {
+                                  "value": "PORT_NUMBER",
+                                  "selected": true,
+                                  "schema": [
+                                    {
+                                      "name": "value",
+                                      "required": false,
+                                      "type": "integer",
+                                      "description": "Port number",
+                                      "discriminator": null,
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "value": "PORT_NUMBER_RANGE",
+                                  "selected": false,
+                                  "schema": [
+                                    {
+                                      "name": "start",
+                                      "required": false,
+                                      "type": "integer",
+                                      "description": "Start port number",
+                                      "discriminator": null,
+                                      "children": []
+                                    },
+                                    {
+                                      "name": "stop",
+                                      "required": false,
+                                      "type": "integer",
+                                      "description": "Stop port number",
+                                      "discriminator": null,
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ],
+                              "children": []
+                            },
+                            {
+                              "name": "value",
+                              "required": false,
+                              "type": "integer",
+                              "description": "Port number",
+                              "discriminator": null,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "value": "IPV6_IID",
+                  "selected": false,
                   "schema": [
                     {
                       "name": "ipv6IidFilter",
@@ -4830,7 +5062,7 @@
                           "name": "matchOpposite",
                           "required": true,
                           "type": "boolean",
-                          "description": "Match on all Networks except the selected.",
+                          "description": "Match on all Networks except the selected. Not supported for the External destination zone.",
                           "discriminator": null,
                           "children": []
                         },
@@ -4838,7 +5070,7 @@
                           "name": "networkIds",
                           "required": true,
                           "type": "Array of string",
-                          "description": "Array of Network IDs to match.",
+                          "description": "Array of Network IDs to match. For the External destination zone, use the WAN and VPN client network IDs listed in that zone's `networkIds`.",
                           "discriminator": null,
                           "children": []
                         }
@@ -5863,37 +6095,44 @@
               "children": []
             },
             {
-              "name": "ipv6IidFilter",
+              "name": "domainFilter",
               "required": false,
-              "type": "object",
-              "description": "Match source traffic by IPv6 interface identifier",
+              "type": "object (Firewall policy domain filter)",
+              "description": "Match source traffic by domains.",
               "discriminator": null,
               "children": [
                 {
-                  "name": "ipv6Iid",
+                  "name": "type",
                   "required": true,
                   "type": "string",
-                  "description": "IPv6 Interface Identifier.",
-                  "discriminator": null,
+                  "description": null,
+                  "discriminator": [
+                    {
+                      "value": "DOMAINS",
+                      "selected": true,
+                      "schema": [
+                        {
+                          "name": "domains",
+                          "required": false,
+                          "type": "Array of string",
+                          "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                          "discriminator": null,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ],
                   "children": []
                 },
                 {
-                  "name": "matchOpposite",
-                  "required": true,
-                  "type": "boolean",
-                  "description": "Match on all IPv6 IIDs except the specified one.",
+                  "name": "domains",
+                  "required": false,
+                  "type": "Array of string",
+                  "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                   "discriminator": null,
                   "children": []
                 }
               ]
-            },
-            {
-              "name": "macAddressFilter",
-              "required": false,
-              "type": "string",
-              "description": "Match source traffic additionally by a MAC address. If null, match all MAC addresses.",
-              "discriminator": null,
-              "children": []
             },
             {
               "name": "portFilter",
@@ -6446,7 +6685,7 @@
                                       "name": "domains",
                                       "required": false,
                                       "type": "Array of string",
-                                      "description": "List of domains to match.",
+                                      "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                                       "discriminator": null,
                                       "children": []
                                     }
@@ -6459,7 +6698,7 @@
                               "name": "domains",
                               "required": false,
                               "type": "Array of string",
-                              "description": "List of domains to match.",
+                              "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                               "discriminator": null,
                               "children": []
                             }
@@ -7275,7 +7514,7 @@
                               "name": "matchOpposite",
                               "required": true,
                               "type": "boolean",
-                              "description": "Match on all Networks except the selected.",
+                              "description": "Match on all Networks except the selected. Not supported for the External destination zone.",
                               "discriminator": null,
                               "children": []
                             },
@@ -7283,7 +7522,7 @@
                               "name": "networkIds",
                               "required": true,
                               "type": "Array of string",
-                              "description": "Array of Network IDs to match.",
+                              "description": "Array of Network IDs to match. For the External destination zone, use the WAN and VPN client network IDs listed in that zone's `networkIds`.",
                               "discriminator": null,
                               "children": []
                             }
@@ -9755,8 +9994,240 @@
                   "description": null,
                   "discriminator": [
                     {
-                      "value": "IPV6_IID",
+                      "value": "DOMAIN",
                       "selected": true,
+                      "schema": [
+                        {
+                          "name": "domainFilter",
+                          "required": false,
+                          "type": "object (Firewall policy domain filter)",
+                          "description": "Match destination traffic by domains.",
+                          "discriminator": null,
+                          "children": [
+                            {
+                              "name": "type",
+                              "required": true,
+                              "type": "string",
+                              "description": null,
+                              "discriminator": [
+                                {
+                                  "value": "DOMAINS",
+                                  "selected": true,
+                                  "schema": [
+                                    {
+                                      "name": "domains",
+                                      "required": false,
+                                      "type": "Array of string",
+                                      "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                                      "discriminator": null,
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ],
+                              "children": []
+                            },
+                            {
+                              "name": "domains",
+                              "required": false,
+                              "type": "Array of string",
+                              "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                              "discriminator": null,
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "portFilter",
+                          "required": false,
+                          "type": "object",
+                          "description": "Match destination traffic additionally by ports. If null, match all ports.",
+                          "discriminator": null,
+                          "children": [
+                            {
+                              "name": "matchOpposite",
+                              "required": true,
+                              "type": "boolean",
+                              "description": "Match on all ports except the specified ones.",
+                              "discriminator": null,
+                              "children": []
+                            },
+                            {
+                              "name": "type",
+                              "required": true,
+                              "type": "string",
+                              "description": null,
+                              "discriminator": [
+                                {
+                                  "value": "PORTS",
+                                  "selected": true,
+                                  "schema": [
+                                    {
+                                      "name": "matchOpposite",
+                                      "required": true,
+                                      "type": "boolean",
+                                      "description": "Match on all ports except the specified ones.",
+                                      "discriminator": null,
+                                      "children": []
+                                    },
+                                    {
+                                      "name": "items",
+                                      "required": false,
+                                      "type": "Array of object (Port matching)",
+                                      "description": "List of ports or port ranges to match.",
+                                      "discriminator": null,
+                                      "children": [
+                                        {
+                                          "name": "type",
+                                          "required": true,
+                                          "type": "string",
+                                          "description": null,
+                                          "discriminator": [
+                                            {
+                                              "value": "PORT_NUMBER",
+                                              "selected": true,
+                                              "schema": [
+                                                {
+                                                  "name": "value",
+                                                  "required": false,
+                                                  "type": "integer",
+                                                  "description": "Port number",
+                                                  "discriminator": null,
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "value": "PORT_NUMBER_RANGE",
+                                              "selected": false,
+                                              "schema": [
+                                                {
+                                                  "name": "start",
+                                                  "required": false,
+                                                  "type": "integer",
+                                                  "description": "Start port number",
+                                                  "discriminator": null,
+                                                  "children": []
+                                                },
+                                                {
+                                                  "name": "stop",
+                                                  "required": false,
+                                                  "type": "integer",
+                                                  "description": "Stop port number",
+                                                  "discriminator": null,
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "children": []
+                                        },
+                                        {
+                                          "name": "value",
+                                          "required": false,
+                                          "type": "integer",
+                                          "description": "Port number",
+                                          "discriminator": null,
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "value": "TRAFFIC_MATCHING_LIST",
+                                  "selected": false,
+                                  "schema": [
+                                    {
+                                      "name": "matchOpposite",
+                                      "required": true,
+                                      "type": "boolean",
+                                      "description": "Match on all ports except the specified ones.",
+                                      "discriminator": null,
+                                      "children": []
+                                    },
+                                    {
+                                      "name": "trafficMatchingListId",
+                                      "required": false,
+                                      "type": "string",
+                                      "description": "ID of Traffic Matching List containing ports to match.",
+                                      "discriminator": null,
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ],
+                              "children": []
+                            },
+                            {
+                              "name": "items",
+                              "required": false,
+                              "type": "Array of object (Port matching)",
+                              "description": "List of ports or port ranges to match.",
+                              "discriminator": null,
+                              "children": [
+                                {
+                                  "name": "type",
+                                  "required": true,
+                                  "type": "string",
+                                  "description": null,
+                                  "discriminator": [
+                                    {
+                                      "value": "PORT_NUMBER",
+                                      "selected": true,
+                                      "schema": [
+                                        {
+                                          "name": "value",
+                                          "required": false,
+                                          "type": "integer",
+                                          "description": "Port number",
+                                          "discriminator": null,
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "value": "PORT_NUMBER_RANGE",
+                                      "selected": false,
+                                      "schema": [
+                                        {
+                                          "name": "start",
+                                          "required": false,
+                                          "type": "integer",
+                                          "description": "Start port number",
+                                          "discriminator": null,
+                                          "children": []
+                                        },
+                                        {
+                                          "name": "stop",
+                                          "required": false,
+                                          "type": "integer",
+                                          "description": "Stop port number",
+                                          "discriminator": null,
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "children": []
+                                },
+                                {
+                                  "name": "value",
+                                  "required": false,
+                                  "type": "integer",
+                                  "description": "Port number",
+                                  "discriminator": null,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "value": "IPV6_IID",
+                      "selected": false,
                       "schema": [
                         {
                           "name": "ipv6IidFilter",
@@ -10766,7 +11237,7 @@
                               "name": "matchOpposite",
                               "required": true,
                               "type": "boolean",
-                              "description": "Match on all Networks except the selected.",
+                              "description": "Match on all Networks except the selected. Not supported for the External destination zone.",
                               "discriminator": null,
                               "children": []
                             },
@@ -10774,7 +11245,7 @@
                               "name": "networkIds",
                               "required": true,
                               "type": "Array of string",
-                              "description": "Array of Network IDs to match.",
+                              "description": "Array of Network IDs to match. For the External destination zone, use the WAN and VPN client network IDs listed in that zone's `networkIds`.",
                               "discriminator": null,
                               "children": []
                             }
@@ -11799,37 +12270,44 @@
                   "children": []
                 },
                 {
-                  "name": "ipv6IidFilter",
+                  "name": "domainFilter",
                   "required": false,
-                  "type": "object",
-                  "description": "Match source traffic by IPv6 interface identifier",
+                  "type": "object (Firewall policy domain filter)",
+                  "description": "Match source traffic by domains.",
                   "discriminator": null,
                   "children": [
                     {
-                      "name": "ipv6Iid",
+                      "name": "type",
                       "required": true,
                       "type": "string",
-                      "description": "IPv6 Interface Identifier.",
-                      "discriminator": null,
+                      "description": null,
+                      "discriminator": [
+                        {
+                          "value": "DOMAINS",
+                          "selected": true,
+                          "schema": [
+                            {
+                              "name": "domains",
+                              "required": false,
+                              "type": "Array of string",
+                              "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
+                              "discriminator": null,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ],
                       "children": []
                     },
                     {
-                      "name": "matchOpposite",
-                      "required": true,
-                      "type": "boolean",
-                      "description": "Match on all IPv6 IIDs except the specified one.",
+                      "name": "domains",
+                      "required": false,
+                      "type": "Array of string",
+                      "description": "List of domains to match. Domains are compared case-insensitively, so entries that differ only in case are rejected as duplicates.",
                       "discriminator": null,
                       "children": []
                     }
                   ]
-                },
-                {
-                  "name": "macAddressFilter",
-                  "required": false,
-                  "type": "string",
-                  "description": "Match source traffic additionally by a MAC address. If null, match all MAC addresses.",
-                  "discriminator": null,
-                  "children": []
                 },
                 {
                   "name": "portFilter",
@@ -11871,5 +12349,5 @@
     }
   },
   "responseSample": "{\n  \"action\": {\n    \"type\": \"string\"\n  },\n  \"connectionStateFilter\": [\n    \"NEW\"\n  ],\n  \"description\": \"string\",\n  \"destination\": {\n    \"trafficFilter\": {\n      \"type\": \"string\"\n    },\n    \"zoneId\": \"00000000-0000-0000-0000-000000000000\"\n  },\n  \"enabled\": true,\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"index\": 0,\n  \"ipProtocolScope\": {\n    \"ipVersion\": \"string\"\n  },\n  \"ipsecFilter\": \"MATCH_ENCRYPTED\",\n  \"loggingEnabled\": true,\n  \"metadata\": {\n    \"origin\": \"string\"\n  },\n  \"name\": \"string\",\n  \"reportFlowEnabled\": true,\n  \"schedule\": {\n    \"mode\": \"string\"\n  },\n  \"source\": {\n    \"trafficFilter\": {\n      \"type\": \"string\"\n    },\n    \"zoneId\": \"00000000-0000-0000-0000-000000000000\"\n  }\n}",
-  "sourceUrl": "https://developer.ui.com/network/v11.0.97/updatefirewallpolicy"
+  "sourceUrl": "https://developer.ui.com/network/v11.1.61/updatefirewallpolicy"
 }
