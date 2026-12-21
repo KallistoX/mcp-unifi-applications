@@ -1,0 +1,16 @@
+{
+  "h1": "Traffic Matching Lists",
+  "method": "GET",
+  "path": "List Traffic Matching Lists",
+  "description": "Endpoints for managing port and IP address lists used across firewall policy configurations.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/traffic-matching-lists"
+}

@@ -1,0 +1,16 @@
+{
+  "h1": "Switching",
+  "method": "GET",
+  "path": "List LAGs",
+  "description": "Endpoints for managing switching features like Switch Stacking and LAG.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/switching"
+}

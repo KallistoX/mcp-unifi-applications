@@ -1,0 +1,16 @@
+{
+  "h1": "Supporting Resources",
+  "method": "GET",
+  "path": "List Countries",
+  "description": "Contains read-only reference endpoints used to retrieve supporting data such as WAN interfaces, DPI categories, country codes, RADIUS profiles, and device tags.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/supporting-resources"
+}

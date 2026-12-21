@@ -1,0 +1,16 @@
+{
+  "h1": "Firewall",
+  "method": "GET",
+  "path": "List Firewall Policies",
+  "description": "Endpoints for managing custom firewall zones and policies within a site. Define or update network segmentation and security boundaries.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/firewall"
+}

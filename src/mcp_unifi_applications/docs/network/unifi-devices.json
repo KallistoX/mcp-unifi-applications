@@ -1,0 +1,16 @@
+{
+  "h1": "UniFi Devices",
+  "method": "GET",
+  "path": "List Devices Pending Adoption",
+  "description": "Endpoints to list, inspect, and interact with UniFi devices, including adopted and pending devices. Provides device stats, port control, and actions.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/unifi-devices"
+}

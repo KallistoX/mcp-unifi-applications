@@ -1,0 +1,16 @@
+{
+  "h1": "WiFi Broadcasts",
+  "method": "GET",
+  "path": "List Wifi Broadcasts",
+  "description": "Endpoints to create, update, or remove WiFi networks (SSIDs). Supports configuration of security, band steering, multicast filtering, and captive portals.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/wifi-broadcasts"
+}
