@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-21
+
+### Changed
+
+- Network API documentation updated from v11.1.61 to v11.1.65.
+- Protect API documentation updated from v7.4.118 to v7.4.119.
+
 ## [0.5.5] - 2026-12-14
 
 ### Changed
@@ -280,7 +287,8 @@ answering a different question than the one asked.
 - Initial release: Network, Protect and Site Manager documentation served over stdio
   through ten MCP tools, with a Playwright scraper and a weekly refresh workflow.
 
-[Unreleased]: https://github.com/KallistoX/mcp-unifi-applications/compare/v0.5.5...HEAD
+[Unreleased]: https://github.com/KallistoX/mcp-unifi-applications/compare/v0.5.6...HEAD
+[0.5.6]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.6
 [0.5.5]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.5
 [0.5.4]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.4
 [0.5.3]: https://github.com/KallistoX/mcp-unifi-applications/releases/tag/v0.5.3
