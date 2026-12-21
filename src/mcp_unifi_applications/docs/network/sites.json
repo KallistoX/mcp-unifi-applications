@@ -1,0 +1,16 @@
+{
+  "h1": "Sites",
+  "method": "GET",
+  "path": "List Local Sites",
+  "description": "Endpoints for listing and managing UniFi sites within a local Network application. Site ID is required for most other API requests.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/sites"
+}

@@ -1,0 +1,16 @@
+{
+  "h1": "Hotspot",
+  "method": "DELETE",
+  "path": "End Hotspot Guest Access by Filter",
+  "description": "Endpoints for managing guest access via Hotspot vouchers — create, list, or revoke vouchers and track their usage and expiration. List the guests signed in through the Hotspot, end their access by room, voucher or device, and issue or revoke their personal WiFi passwords.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/hotspot"
+}

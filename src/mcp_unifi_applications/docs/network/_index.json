@@ -40,14 +40,29 @@
     "file": "connectorpatch.json"
   },
   {
+    "slug": "application-info",
+    "title": "Application Info",
+    "file": "application-info.json"
+  },
+  {
     "slug": "getinfo",
     "title": "Get Application Info",
     "file": "getinfo.json"
   },
   {
+    "slug": "sites",
+    "title": "Sites",
+    "file": "sites.json"
+  },
+  {
     "slug": "getsiteoverviewpage",
     "title": "List Local Sites",
     "file": "getsiteoverviewpage.json"
+  },
+  {
+    "slug": "unifi-devices",
+    "title": "UniFi Devices",
+    "file": "unifi-devices.json"
   },
   {
     "slug": "getpendingdevicepage",
@@ -90,6 +105,11 @@
     "file": "getadopteddevicelateststatistics.json"
   },
   {
+    "slug": "clients",
+    "title": "Clients",
+    "file": "clients.json"
+  },
+  {
     "slug": "getconnectedclientoverviewpage",
     "title": "List Connected Clients",
     "file": "getconnectedclientoverviewpage.json"
@@ -103,6 +123,11 @@
     "slug": "executeconnectedclientaction",
     "title": "Execute Client Action",
     "file": "executeconnectedclientaction.json"
+  },
+  {
+    "slug": "networks",
+    "title": "Networks",
+    "file": "networks.json"
   },
   {
     "slug": "getnetworksoverviewpage",
@@ -135,6 +160,11 @@
     "file": "getnetworkreferences.json"
   },
   {
+    "slug": "wifi-broadcasts",
+    "title": "WiFi Broadcasts",
+    "file": "wifi-broadcasts.json"
+  },
+  {
     "slug": "getwifibroadcastpage",
     "title": "List Wifi Broadcasts",
     "file": "getwifibroadcastpage.json"
@@ -158,6 +188,11 @@
     "slug": "updatewifibroadcast",
     "title": "Update Wifi Broadcast",
     "file": "updatewifibroadcast.json"
+  },
+  {
+    "slug": "hotspot",
+    "title": "Hotspot",
+    "file": "hotspot.json"
   },
   {
     "slug": "unauthorizeguests",
@@ -213,6 +248,11 @@
     "slug": "getvoucher",
     "title": "Get Voucher Details",
     "file": "getvoucher.json"
+  },
+  {
+    "slug": "firewall",
+    "title": "Firewall",
+    "file": "firewall.json"
   },
   {
     "slug": "getfirewallpolicies",
@@ -280,6 +320,11 @@
     "file": "updatefirewallzone.json"
   },
   {
+    "slug": "access-control-acl-rules",
+    "title": "Access Control (ACL Rules)",
+    "file": "access-control-acl-rules.json"
+  },
+  {
     "slug": "getaclrulepage",
     "title": "List ACL Rules",
     "file": "getaclrulepage.json"
@@ -315,6 +360,11 @@
     "file": "updateaclrule.json"
   },
   {
+    "slug": "switching",
+    "title": "Switching",
+    "file": "switching.json"
+  },
+  {
     "slug": "getlagpage",
     "title": "List LAGs",
     "file": "getlagpage.json"
@@ -345,6 +395,11 @@
     "file": "getswitchstack.json"
   },
   {
+    "slug": "dns-policies",
+    "title": "DNS Policies",
+    "file": "dns-policies.json"
+  },
+  {
     "slug": "getdnspolicypage",
     "title": "List DNS Policies",
     "file": "getdnspolicypage.json"
@@ -370,6 +425,11 @@
     "file": "updatednspolicy.json"
   },
   {
+    "slug": "traffic-matching-lists",
+    "title": "Traffic Matching Lists",
+    "file": "traffic-matching-lists.json"
+  },
+  {
     "slug": "gettrafficmatchinglists",
     "title": "List Traffic Matching Lists",
     "file": "gettrafficmatchinglists.json"
@@ -393,6 +453,11 @@
     "slug": "updatetrafficmatchinglist",
     "title": "Update Traffic Matching List",
     "file": "updatetrafficmatchinglist.json"
+  },
+  {
+    "slug": "supporting-resources",
+    "title": "Supporting Resources",
+    "file": "supporting-resources.json"
   },
   {
     "slug": "getcountries",

@@ -1,0 +1,16 @@
+{
+  "h1": "DNS Policies",
+  "method": "GET",
+  "path": "List DNS Policies",
+  "description": "Endpoints for managing DNS Policies within a site.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/dns-policies"
+}

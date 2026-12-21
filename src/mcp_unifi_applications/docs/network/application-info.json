@@ -1,0 +1,16 @@
+{
+  "h1": "Application Info",
+  "method": "GET",
+  "path": "Get Application Info",
+  "description": "Returns general details about the UniFi Network application, including version and runtime metadata. Useful for integration validation.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/application-info"
+}

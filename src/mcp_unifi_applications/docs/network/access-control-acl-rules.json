@@ -1,0 +1,16 @@
+{
+  "h1": "Access Control (ACL Rules)",
+  "method": "GET",
+  "path": "List ACL Rules",
+  "description": "Endpoints for creating, listing, and managing ACL (Access Control List) rule that enforce traffic filtering across devices and networks.",
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/network/v11.1.65/access-control-acl-rules"
+}
