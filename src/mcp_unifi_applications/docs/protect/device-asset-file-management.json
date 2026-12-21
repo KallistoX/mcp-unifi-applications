@@ -1,0 +1,16 @@
+{
+  "h1": "Device asset file management",
+  "method": "POST",
+  "path": "Upload device asset file",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/device-asset-file-management"
+}

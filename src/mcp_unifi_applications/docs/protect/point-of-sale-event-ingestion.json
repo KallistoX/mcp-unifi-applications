@@ -1,0 +1,16 @@
+{
+  "h1": "Point of sale event ingestion",
+  "method": "POST",
+  "path": "Ingest a POS transaction",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/point-of-sale-event-ingestion"
+}

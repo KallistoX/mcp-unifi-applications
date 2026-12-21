@@ -1,0 +1,16 @@
+{
+  "h1": "Arm profile management",
+  "method": "GET",
+  "path": "Get all arm profiles",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/arm-profile-management"
+}

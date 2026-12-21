@@ -1,0 +1,16 @@
+{
+  "h1": "UniFi Identity User information",
+  "method": "GET",
+  "path": "Get identity user details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/unifi-identity-user-information"
+}
