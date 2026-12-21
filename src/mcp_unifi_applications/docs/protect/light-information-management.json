@@ -1,0 +1,16 @@
+{
+  "h1": "Light information & management",
+  "method": "GET",
+  "path": "Get light details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/light-information-management"
+}

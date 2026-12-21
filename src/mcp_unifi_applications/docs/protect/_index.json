@@ -30,9 +30,19 @@
     "file": "connectorpatch.json"
   },
   {
+    "slug": "information-about-application",
+    "title": "Information about application",
+    "file": "information-about-application.json"
+  },
+  {
     "slug": "get-v1metainfo",
     "title": "Get application information",
     "file": "get-v1metainfo.json"
+  },
+  {
+    "slug": "viewer-information-management",
+    "title": "Viewer information & management",
+    "file": "viewer-information-management.json"
   },
   {
     "slug": "get-v1viewersid",
@@ -48,6 +58,11 @@
     "slug": "get-v1viewers",
     "title": "Get all viewers",
     "file": "get-v1viewers.json"
+  },
+  {
+    "slug": "live-view-management",
+    "title": "Live view management",
+    "file": "live-view-management.json"
   },
   {
     "slug": "get-v1liveviewsid",
@@ -70,6 +85,11 @@
     "file": "post-v1liveviews.json"
   },
   {
+    "slug": "websocket-updates",
+    "title": "WebSocket updates",
+    "file": "websocket-updates.json"
+  },
+  {
     "slug": "get-v1subscribedevices",
     "title": "Get update messages about devices",
     "file": "get-v1subscribedevices.json"
@@ -83,6 +103,11 @@
     "slug": "get-v1subscribeupdates",
     "title": "Get update messages for selected models",
     "file": "get-v1subscribeupdates.json"
+  },
+  {
+    "slug": "camera-ptz-control-management",
+    "title": "Camera PTZ control & management",
+    "file": "camera-ptz-control-management.json"
   },
   {
     "slug": "post-v1camerasidptzpatrolstartslot",
@@ -100,9 +125,19 @@
     "file": "post-v1camerasidptzgotoslot.json"
   },
   {
+    "slug": "alarm-manager-integration",
+    "title": "Alarm manager integration",
+    "file": "alarm-manager-integration.json"
+  },
+  {
     "slug": "post-v1alarm-managerwebhookid",
     "title": "Send a webhook to the alarm manager",
     "file": "post-v1alarm-managerwebhookid.json"
+  },
+  {
+    "slug": "arm-profile-management",
+    "title": "Arm profile management",
+    "file": "arm-profile-management.json"
   },
   {
     "slug": "get-v1arm-profiles",
@@ -175,6 +210,11 @@
     "file": "post-v1externalarm-profilesidactionsdisarm.json"
   },
   {
+    "slug": "light-information-management",
+    "title": "Light information & management",
+    "file": "light-information-management.json"
+  },
+  {
     "slug": "get-v1lightsid",
     "title": "Get light details",
     "file": "get-v1lightsid.json"
@@ -188,6 +228,11 @@
     "slug": "get-v1lights",
     "title": "Get all lights",
     "file": "get-v1lights.json"
+  },
+  {
+    "slug": "camera-information-management",
+    "title": "Camera information & management",
+    "file": "camera-information-management.json"
   },
   {
     "slug": "get-v1camerasid",
@@ -235,6 +280,11 @@
     "file": "post-v1camerasidtalkback-session.json"
   },
   {
+    "slug": "sensor-information-management",
+    "title": "Sensor information & management",
+    "file": "sensor-information-management.json"
+  },
+  {
     "slug": "get-v1sensorsid",
     "title": "Get sensor details",
     "file": "get-v1sensorsid.json"
@@ -248,6 +298,11 @@
     "slug": "get-v1sensors",
     "title": "Get all sensors",
     "file": "get-v1sensors.json"
+  },
+  {
+    "slug": "siren-information-management",
+    "title": "Siren information & management",
+    "file": "siren-information-management.json"
   },
   {
     "slug": "get-v1sirensid",
@@ -280,6 +335,11 @@
     "file": "post-v1sirensidtest-sound.json"
   },
   {
+    "slug": "fob-information-management",
+    "title": "Fob information & management",
+    "file": "fob-information-management.json"
+  },
+  {
     "slug": "get-v1fobsid",
     "title": "Get fob details",
     "file": "get-v1fobsid.json"
@@ -293,6 +353,11 @@
     "slug": "get-v1fobs",
     "title": "Get all fobs",
     "file": "get-v1fobs.json"
+  },
+  {
+    "slug": "relay-information-management",
+    "title": "Relay information & management",
+    "file": "relay-information-management.json"
   },
   {
     "slug": "get-v1relaysid",
@@ -313,6 +378,11 @@
     "slug": "post-v1relaysidoutputsoutputidactivate",
     "title": "Activate relay output",
     "file": "post-v1relaysidoutputsoutputidactivate.json"
+  },
+  {
+    "slug": "speaker-information-management",
+    "title": "Speaker information & management",
+    "file": "speaker-information-management.json"
   },
   {
     "slug": "get-v1speakersid",
@@ -340,6 +410,11 @@
     "file": "post-v1speakersidstop-siren.json"
   },
   {
+    "slug": "bridge-information-management",
+    "title": "Bridge information & management",
+    "file": "bridge-information-management.json"
+  },
+  {
     "slug": "get-v1bridgesid",
     "title": "Get bridge details",
     "file": "get-v1bridgesid.json"
@@ -355,6 +430,11 @@
     "file": "get-v1bridges.json"
   },
   {
+    "slug": "link-station-information-management",
+    "title": "Link station information & management",
+    "file": "link-station-information-management.json"
+  },
+  {
     "slug": "get-v1link-stationsid",
     "title": "Get link station details",
     "file": "get-v1link-stationsid.json"
@@ -368,6 +448,11 @@
     "slug": "get-v1link-stations",
     "title": "Get all link stations",
     "file": "get-v1link-stations.json"
+  },
+  {
+    "slug": "alarm-hub-information-management",
+    "title": "Alarm hub information & management",
+    "file": "alarm-hub-information-management.json"
   },
   {
     "slug": "get-v1alarm-hubsid",
@@ -390,9 +475,19 @@
     "file": "post-v1alarm-hubsidoutputsoutputidtrigger.json"
   },
   {
+    "slug": "nvr-information-management",
+    "title": "NVR information & management",
+    "file": "nvr-information-management.json"
+  },
+  {
     "slug": "get-v1nvrs",
     "title": "Get NVR details",
     "file": "get-v1nvrs.json"
+  },
+  {
+    "slug": "device-asset-file-management",
+    "title": "Device asset file management",
+    "file": "device-asset-file-management.json"
   },
   {
     "slug": "post-v1filesfiletype",
@@ -403,6 +498,11 @@
     "slug": "get-v1filesfiletype",
     "title": "Get device asset files",
     "file": "get-v1filesfiletype.json"
+  },
+  {
+    "slug": "chime-information-management",
+    "title": "Chime information & management",
+    "file": "chime-information-management.json"
   },
   {
     "slug": "get-v1chimesid",
@@ -420,6 +520,11 @@
     "file": "get-v1chimes.json"
   },
   {
+    "slug": "protect-user-information",
+    "title": "Protect User information",
+    "file": "protect-user-information.json"
+  },
+  {
     "slug": "get-v1usersid",
     "title": "Get user details",
     "file": "get-v1usersid.json"
@@ -430,6 +535,11 @@
     "file": "get-v1users.json"
   },
   {
+    "slug": "unifi-identity-user-information",
+    "title": "UniFi Identity User information",
+    "file": "unifi-identity-user-information.json"
+  },
+  {
     "slug": "get-v1ulp-usersid",
     "title": "Get identity user details",
     "file": "get-v1ulp-usersid.json"
@@ -438,6 +548,11 @@
     "slug": "get-v1ulp-users",
     "title": "Get all identity users",
     "file": "get-v1ulp-users.json"
+  },
+  {
+    "slug": "point-of-sale-event-ingestion",
+    "title": "Point of sale event ingestion",
+    "file": "point-of-sale-event-ingestion.json"
   },
   {
     "slug": "post-v1poscamerasidtransactions",

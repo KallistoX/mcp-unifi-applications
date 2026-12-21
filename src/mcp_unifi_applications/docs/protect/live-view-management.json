@@ -1,0 +1,16 @@
+{
+  "h1": "Live view management",
+  "method": "GET",
+  "path": "Get live view details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/live-view-management"
+}

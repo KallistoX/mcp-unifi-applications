@@ -1,0 +1,16 @@
+{
+  "h1": "WebSocket updates",
+  "method": "WS",
+  "path": "Get update messages about devices",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/websocket-updates"
+}

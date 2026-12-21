@@ -1,0 +1,16 @@
+{
+  "h1": "Speaker information & management",
+  "method": "GET",
+  "path": "Get speaker details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/speaker-information-management"
+}

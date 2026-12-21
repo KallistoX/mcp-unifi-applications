@@ -1,0 +1,16 @@
+{
+  "h1": "Alarm hub information & management",
+  "method": "GET",
+  "path": "Get alarm hub details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/alarm-hub-information-management"
+}

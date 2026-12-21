@@ -1,0 +1,16 @@
+{
+  "h1": "Camera PTZ control & management",
+  "method": "POST",
+  "path": "Start a camera PTZ patrol",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/camera-ptz-control-management"
+}

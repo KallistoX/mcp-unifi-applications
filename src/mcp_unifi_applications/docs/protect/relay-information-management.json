@@ -1,0 +1,16 @@
+{
+  "h1": "Relay information & management",
+  "method": "GET",
+  "path": "Get relay details",
+  "description": null,
+  "pathParameters": [],
+  "queryParameters": [],
+  "requestBody": [],
+  "responses": [],
+  "examples": {
+    "local": {},
+    "remote": {}
+  },
+  "responseSample": null,
+  "sourceUrl": "https://developer.ui.com/protect/v7.4.119/relay-information-management"
+}
